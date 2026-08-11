@@ -4,29 +4,73 @@ function getComputerChoice() {
     const result = Math.floor(Math.random() * 3) + 1;
 
     if (result === 1) {
-        return console.log('rock');
+        return 'rock';
     } else if (result === 2) {
-        return console.log('paper');
-    } else if (result === 3) {
-        return console.log('scissors')
+        return 'paper';
+    } else {
+        return 'scissors'
     }
 }
-
-getComputerChoice()
 
 function getHumanChoice() {
-    const result = Number(prompt('Enter a value 1-3'));
+    const result = Number(prompt('Enter rock or paper or scissors!'));
 
     if (result === 1) {
-        return console.log('rock');
+        return 'rock';
     } else if (result === 2) {
-        return console.log('paper');
-    } else if (result === 3) {
-        return console.log('scissors')
+        return 'paper';
+    } else {
+        return 'scissors';
     }
 }
 
-getHumanChoice()
 
-const humanScore = 0;
-const computerScore = 0;
+
+let humanScore = 0;
+let computerScore = 0;
+
+function playRound(humanChoice, computerChoice) {
+    let lowerH = humanChoice.toLowerCase();
+    let lowerC = computerChoice.toLowerCase();
+    
+    // draw
+    if (lowerH === lowerC) {
+        return console.log('It is a draw')
+    }
+
+
+    // human wins
+    if (lowerH === 'rock' && lowerC === 'scissors') {
+        humanScore ++
+        return console.log('You win');
+    } else if(lowerH === 'scissors' && lowerC === 'paper') {
+        humanScore ++
+        return console.log('You win');
+    } else if(lowerH === 'paper' && lowerC === 'rock') {
+        humanScore ++
+        return console.log('You win');
+    } 
+
+    // computer wins
+    if (lowerC === 'rock' && lowerH === 'scissors') {
+        computerScore ++
+        return console.log('Computer wins');
+    } else if(lowerC === 'scissors' && lowerH === 'paper') {
+        computerScore ++
+        return console.log('Computer wins');
+    } else if(lowerC === 'paper' && lowerH === 'rock') {
+        computerScore ++
+        return console.log('Computer wins');
+    } 
+}
+
+function playGame() {
+    playRound(human, computer)
+    let humanScore = 0;
+    let computerScore = 0;
+}
+
+const human = getHumanChoice();
+const computer = getComputerChoice();
+
+playGame()
