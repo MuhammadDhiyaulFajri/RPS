@@ -65,9 +65,13 @@ function playRound(humanChoice, computerChoice) {
 }
 
 function playGame() {
-    playRound(human, computer)
-    let humanScore = 0;
-    let computerScore = 0;
+    for (let i = 0; i < 5; i++) {
+        const humanChoice = getHumanChoice();
+        const computerChoice = getComputerChoice();
+        playRound(humanChoice, computerChoice);
+    }
+    console.log(`Final score - You: ${humanScore}, Computer: ${computerScore}`);
+
 }
 
 const human = getHumanChoice();
