@@ -14,3 +14,16 @@ function getComputerChoice() {
 
 getComputerChoice()
 
+function getHumanChoice() {
+    const result = Number(prompt('Enter a value 1-3'));
+
+    if (result === 1) {
+        return console.log('rock');
+    } else if (result === 2) {
+        return console.log('paper');
+    } else if (result === 3) {
+        return console.log('scissors')
+    }
+}
+
+getHumanChoice()
